@@ -1,0 +1,385 @@
+:root {
+  --bg: #17171c;
+  --light-bg: #f7f4e1;
+  --text: #f5f5f5;
+  --text-light: #333333;
+  --accent: #22d3ee;
+  --cta: #22d3ee;
+  --muted: #8a8a8a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Navbar */
+.navbar {
+  background-color: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.navbar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+}
+.logo {
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+.nav-links a {
+  margin-left: 1rem;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+  transition: opacity 0.2s ease;
+}
+.nav-links a:hover {
+  opacity: 0.8;
+}
+.nav-links a.btn {
+  background-color: var(--cta);
+  color: var(--bg);
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-weight: 600;
+}
+
+/* Hero */
+/*
+ * Hero
+ *
+ * Use a full‑viewport height and center the content both vertically and
+ * horizontally to improve the balance of the hero section. Previously the
+ * content was anchored to the bottom with an offset, which created an
+ * uneven margin above and below the headline.  The updated layout uses
+ * top/left positioning with a translate transform to perfectly center
+ * the content.  A taller hero (100vh) better showcases the background
+ * image without cropping important elements and matches the visual
+ * proportions of the reference landing page.
+ */
+.hero {
+  position: relative;
+  height: 100vh;
+  color: var(--text);
+}
+.hero-image {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  /* Cover ensures the image fills the hero without distortion while
+     maintaining its aspect ratio.  Position the background toward
+     the right so that the decorative logo on the left side of the
+     backdrop does not interfere with the hero text. */
+  object-fit: cover;
+  object-position: right center;
+  display: block;
+}
+/*
+ * Overlay: apply a smoother gradient that darkens the bottom portion
+ * of the hero while leaving the top half more transparent.  This
+ * improves contrast for the call to action and headline without
+ * overpowering the background image.  The gradient now transitions
+ * from semi‑transparent at the top to solid at the bottom.
+ */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Remove the overlay entirely to preserve the original brightness
+     of the background image.  The hero box behind the text provides
+     sufficient contrast for readability. */
+  background: none;
+}
+/*
+ * Center the hero content both vertically and horizontally.  This
+ * removes the bottom offset and ensures consistent margins above
+ * and below the headline regardless of screen size.
+ */
+.hero-content {
+  position: absolute;
+  /* Position hero content on the right side of the hero to avoid
+     overlapping the Bioage Summit logo baked into the left side of the
+     background image.  We centre vertically at 50% and shift upward
+     using translateY only. */
+  top: 50%;
+  right: 10%;
+  left: auto;
+  transform: translate(0, -50%);
+  text-align: right;
+  max-width: 800px;
+  padding: 0 1rem;
+}
+
+/*
+ * Hero box
+ *
+ * A semi‑transparent panel behind the hero text improves
+ * legibility against the background image.  It uses a dark
+ * overlay color with rounded corners and padding.  The
+ * width adapts to the content so it doesn’t stretch across
+ * the entire hero.
+ */
+.hero-box {
+  /* Slightly lighter backdrop to allow the stars to shine through while
+     still providing contrast for the text. */
+  background-color: rgba(23, 23, 28, 0.5);
+  padding: 1.5rem 2rem;
+  border-radius: 1rem;
+  display: inline-block;
+  margin-left: auto;
+}
+.hero-date {
+  font-size: 0.95rem;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+.hero-title {
+  margin: 0;
+  font-size: 2.6rem;
+  line-height: 1.2;
+  font-weight: 700;
+}
+.hero-subtitle {
+  margin: 1rem 0 1.5rem;
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+.hero-cta {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  background-color: var(--cta);
+  color: var(--bg);
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+.hero-cta:hover {
+  opacity: 0.9;
+}
+.lote-badge {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+
+/* Sections */
+.section {
+  padding: 4rem 0;
+}
+.section.light {
+  background-color: var(--light-bg);
+  color: var(--text-light);
+}
+.section h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+/* Benefits */
+.benefits-grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 640px) {
+  .benefits-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.benefit h3 {
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+.benefit p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* Speakers */
+.speakers-grid {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 640px) {
+  .speakers-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .speakers-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.speaker-card {
+  background-color: #1f1f26;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+  overflow: hidden;
+  text-align: center;
+  color: var(--text);
+}
+.speaker-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+.speaker-card h3 {
+  margin: 0.75rem 0 0.25rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.speaker-card p {
+  margin: 0 1rem 1rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* FAQ */
+.faq-item + .faq-item {
+  margin-top: 1.5rem;
+}
+.faq-item h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+.faq-item p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--text-light);
+}
+
+/* Comprar */
+.cta {
+  display: inline-block;
+  background-color: var(--cta);
+  color: var(--bg);
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  text-decoration: none;
+  font-weight: 600;
+  margin-top: 1rem;
+  transition: opacity 0.2s ease;
+}
+.cta:hover {
+  opacity: 0.9;
+}
+.whatsapp-link {
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+}
+.whatsapp-link a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.whatsapp-link a:hover {
+  text-decoration: underline;
+}
+
+/* Generic section CTA */
+.section-cta {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+/* Footer */
+footer {
+  background-color: var(--bg);
+  color: var(--muted);
+  padding: 2rem 0;
+  text-align: center;
+  font-size: 0.9rem;
+}
+footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* WhatsApp Floating Button */
+/*
+ * Floating WhatsApp button.
+ *
+ * Use an image for the icon so that the button matches the official
+ * WhatsApp branding.  The anchor itself no longer has a background
+ * color because the green circle is part of the PNG.
+ */
+.whatsapp-float {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 56px;
+  height: 56px;
+  display: block;
+  text-decoration: none;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: transform 0.15s ease;
+}
+.whatsapp-float:hover {
+  transform: scale(1.05);
+}
+
+/* Ensure the WhatsApp icon fills the floating button */
+.whatsapp-float img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+  display: block;
+}
+
+/* Responsive adjustments for small screens */
+@media (max-width: 768px) {
+  .hero-content {
+    /* On mobile, position the hero card even lower to fully clear the logo
+       baked into the background image.  The top value of 80% pushes the
+       content down while keeping it centered horizontally.  This helps
+       preserve the artwork and ensures the call‑to‑action box doesn’t
+       overlap the central logo on smaller screens. */
+    top: 80%;
+    left: 50%;
+    right: auto;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+  .hero-box {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
